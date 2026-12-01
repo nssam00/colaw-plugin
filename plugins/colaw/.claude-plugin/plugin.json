@@ -1,0 +1,16 @@
+{
+  "name": "colaw",
+  "displayName": "COLAW 조회",
+  "version": "0.2.1",
+  "description": "Read-only access to colaw.co.kr (법무사·변호사 업무관리) through the ego-browser session: setup/doctor, opt-in login with OS credential stores (macOS Keychain, Windows Credential Manager, Linux Secret Service), session, case, client, quick-expense and accounting lists, and an allowlisted internal-call bridge. Never saves, sends or deletes.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "ego-browser",
+    "read-only"
+  ]
+}

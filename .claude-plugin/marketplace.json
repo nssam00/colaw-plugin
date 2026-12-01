@@ -1,0 +1,19 @@
+{
+  "name": "colaw-plugin",
+  "owner": {
+    "name": "nssam"
+  },
+  "metadata": {
+    "description": "주식회사 앤쌤 colaw(코로) 플러그인 배포 마켓.",
+    "version": "0.2.1"
+  },
+  "plugins": [
+    {
+      "name": "colaw",
+      "source": "./plugins/colaw",
+      "description": "colaw.co.kr 조회 전용 스킬 묶음(ego-browser 세션, OS 자격증명 로그인, 저장·전송·삭제 없음).",
+      "version": "0.2.1",
+      "category": "productivity"
+    }
+  ]
+}
