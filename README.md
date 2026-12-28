@@ -43,19 +43,19 @@ claude plugin update colaw@colaw-plugin
 
 이름이 같은 고객을 구분하고, 선택한 고객의 사건 중 진행 중인 임원 변경등기 한 건을 확인합니다.
 
-[![고객 검색에서 사건 상세로 이동하는 화면](docs/case.webp)](docs/case.mp4)
+[![고객 검색에서 사건 상세로 이동하는 화면](docs/case.webp)](https://raw.githubusercontent.com/nssam00/colaw-plugin/main/docs/case.webp)
 
-[사건 조회 영상 열기 · MP4 · 11초](docs/case.mp4)
+[사건 조회 영상 열기 · MP4 · 11초](docs/case.mp4) · [화면 크게 보기](https://raw.githubusercontent.com/nssam00/colaw-plugin/main/docs/case.webp)
 
 ### 저장된 두 견적의 차액 확인하기
 
 왼쪽의 비교표와 오른쪽의 저장 내역을 대조합니다. 두 견적의 합계는 1,156,400원과 899,400원으로 257,000원 차이가 납니다.
 
-[![두 견적의 공과금과 보수액, 부가가치세 비교표 및 저장 내역](docs/expense.webp)](docs/expense.mp4)
+[![두 견적의 공과금과 보수액, 부가가치세 비교표 및 저장 내역](docs/expense.webp)](https://raw.githubusercontent.com/nssam00/colaw-plugin/main/docs/expense.webp)
 
-[견적 비교 영상 열기 · MP4 · 11초](docs/expense.mp4)
+[견적 비교 영상 열기 · MP4 · 11초](docs/expense.mp4) · [화면 크게 보기](https://raw.githubusercontent.com/nssam00/colaw-plugin/main/docs/expense.webp)
 
-두 영상은 업무 영역만 잘라 3배속으로 편집했습니다. 미리보기가 재생되지 않으면 영상 링크에서 파일을 내려받으세요.
+두 영상은 전체 화면을 1920×1080으로 담아 3배속으로 편집했습니다. 미리보기가 재생되지 않으면 영상 링크에서 파일을 내려받으세요.
 
 ---
 
