@@ -1,0 +1,33 @@
+{
+  "name": "colaw-registry",
+  "displayName": "코로 · 등기부",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 등기부 묶음(0.7.0 베타): 업무별 5종(기존 기발급·AI 분석 검색 및 원문 병렬 확인 colaw-registry-search, 신규 열람·발급 준비만 colaw-registry-issue, 로컬 PDF·텍스트/기존 분석 colaw-registry-analyze, 두 시점 변경 대조 colaw-registry-compare, 기준본 대비 요청 시 1회 변동 확인 colaw-registry-watch) + 포괄 호환 진입점(colaw-registry). 신규 유료 발급·상시 감시·서버 감시 등록·외부 알림·미요청 자동 저장 차단.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "등기부",
+    "등기부등본",
+    "등기사항증명서",
+    "검색",
+    "발급준비",
+    "분석",
+    "비교",
+    "변동확인",
+    "갑구",
+    "을구",
+    "임원임기",
+    "colaw-registry",
+    "colaw-registry-search",
+    "colaw-registry-issue",
+    "colaw-registry-analyze",
+    "colaw-registry-compare",
+    "colaw-registry-watch",
+    "0.7.0",
+    "beta"
+  ]
+}

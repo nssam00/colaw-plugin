@@ -1,0 +1,34 @@
+{
+  "name": "colaw",
+  "version": "0.7.0",
+  "description": "[호환 항목 · 기존 colaw 0.2.1 사용자용] 기존 8개 스킬명(colaw-setup, colaw-login, colaw-session, colaw-case, colaw-client, colaw-expense, colaw-accounting, colaw-call)을 그대로 유지하는 업데이트 호환 패키지(0.7.0 베타). 신규 설치는 업무별 7종(colaw-core, colaw-office, colaw-calc 등) 사용을 권장한다.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "호환",
+    "legacy",
+    "colaw-0.2.1",
+    "0.7.0",
+    "beta"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "코로 · 기존 호환(구 colaw)",
+    "shortDescription": "[호환 항목] 기존 colaw 0.2.1 사용자 업데이트용(신규 7종 전환 권장)",
+    "longDescription": "[호환 항목 · 기존 colaw 0.2.1 사용자용] 기존 colaw 0.2.1 설치 환경이 마켓 갱신 시 끊기지 않도록 원본 8개 스킬명과 bin/colaw, bin/colaw-credential.ps1을 그대로 보존한 호환 패키지(0.7.0 베타)입니다. 신규 사용자 또는 업무별 전환 시 colaw-core(기본설정), colaw-office(사무관리), colaw-calc(비용계산) 등 업무별 7종 패키지를 설치하세요.",
+    "developerName": "nssam",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "코로 로그인 상태 확인해줘",
+      "코로 설정 점검해줘"
+    ]
+  }
+}

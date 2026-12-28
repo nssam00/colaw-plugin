@@ -1,7 +1,7 @@
 # colaw-credential.ps1 - store/check/read/delete the colaw password in Windows Credential Manager (Generic).
 # ASCII only on purpose: Windows PowerShell 5.1 reads BOM-less UTF-8 scripts as ANSI.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File colaw-credential.ps1 set|check|get|delete <account>
-#   set   : hidden prompt (Read-Host -AsSecureString), saved as target "colaw-login:<account>"
+#   set   : password from stdin (bin/colaw) or hidden prompt, saved as target "colaw-login:<account>"
 #   check : exit 0 if present, 1 if not (never prints the value)
 #   get   : writes the password to stdout. Only lib/creds.mjs calls this; do not run it by hand.
 #   delete: removes it
@@ -46,9 +46,14 @@ public static class ColawCred {
 
 switch ($Op) {
   'set' {
-    $s = Read-Host -AsSecureString "colaw.co.kr ($Account) password"
-    $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)
-    try { $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
+    if ([Console]::IsInputRedirected) {
+      # bin/colaw prompts in Korean and pipes the password on stdin.
+      $plain = [Console]::In.ReadLine()
+    } else {
+      $s = Read-Host -AsSecureString "colaw.co.kr ($Account) password"
+      $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)
+      try { $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
+    }
     if (-not $plain) { Write-Error 'empty password, not saved'; exit 1 }
     if ([ColawCred]::Write($Target, $Account, $plain)) { Write-Output "saved: $Target" } else { Write-Error 'save failed'; exit 1 }
   }

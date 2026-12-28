@@ -1,0 +1,26 @@
+{
+  "name": "colaw-realestate",
+  "displayName": "코로 · 부동산등기",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 부동산등기 묶음(0.7.0 베타, 실서비스 미검증·로컬 합성/오프라인 검증 전용): 근저당 말소(colaw-mortgage-cancel, F2007), 근저당 설정(colaw-mortgage-setup, F2001), 소유권이전(매매)(colaw-ownership-transfer, F1015/F1003) [AI초안] 사전 검증 및 공과금 연계. 실서비스 접속·저장은 코드 레벨에서 전면 차단(LIVE_COLAW_ACCESS_ENABLED=false, LIVE_COLAW_SAVE_ENABLED=false).",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "부동산등기",
+    "근저당말소",
+    "근저당설정",
+    "소유권이전",
+    "매매",
+    "F2007",
+    "F2001",
+    "F1015",
+    "F1003",
+    "합성전용",
+    "0.7.0",
+    "beta"
+  ]
+}

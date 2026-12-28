@@ -1,0 +1,26 @@
+{
+  "name": "colaw-office",
+  "displayName": "코로 · 사무관리",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 사무관리 묶음(0.7.0 베타): 사건 조회(colaw-case-search), 사건 등록 준비(colaw-case-register), 고객 조회(colaw-client-search), 회계 조회(colaw-accounting), 허용 목록 읽기 호출(colaw-call). colaw-case-register의 popupCaseInfo DOM 셀렉터는 실서비스 미검증 후보값이며 저장 직전 중단이 기본값이다.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "사무관리",
+    "사건조회",
+    "사건등록",
+    "고객조회",
+    "회계",
+    "colaw-case-search",
+    "colaw-case-register",
+    "colaw-client-search",
+    "colaw-accounting",
+    "colaw-call",
+    "0.7.0",
+    "beta"
+  ]
+}

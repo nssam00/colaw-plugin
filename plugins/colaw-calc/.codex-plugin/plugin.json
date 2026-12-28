@@ -1,0 +1,38 @@
+{
+  "name": "colaw-calc",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 비용계산 묶음(0.7.0 베타): 신규 비용계산(colaw-calc: 255종 카탈로그·각종계산·사전 검증·G1002 내장 브라우저 계산 전용)과 저장 견적 조회·검산·비교(colaw-expense). Windows 내장 브라우저 모드는 G1002 발기설립 계산 전용이며 그 외 업무는 CLI 모드다.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "비용계산",
+    "빠른비용계산",
+    "저장견적비교",
+    "각종계산",
+    "G1002",
+    "colaw-calc",
+    "colaw-expense",
+    "0.7.0",
+    "beta"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "코로 · 비용계산",
+    "shortDescription": "255종 비용계산 및 저장 견적 조회·비교(0.7.0 베타)",
+    "longDescription": "코로(colaw.co.kr) 비용계산 패키지(0.7.0 베타)입니다. 255종 빠른비용계산 카탈로그(14종 프리셋 + 범용 inspect/calc)·각종계산·사전 검증(colaw-calc)과 저장된 비용내역서 읽기·검산·항목별 비교(colaw-expense)를 제공합니다. Windows 내장 브라우저 모드는 G1002 발기설립 계산 전용(저장·전송 금지)이며, 나머지 254종 업무와 각종계산은 ego-browser CLI 모드에서 지원합니다.",
+    "developerName": "nssam",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "서울 서초구 자본금 1,000만원 주식회사 발기설립 비용 계산해줘",
+      "저장된 견적 두 건을 검산해서 항목별로 비교해줘"
+    ]
+  }
+}

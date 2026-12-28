@@ -1,0 +1,27 @@
+{
+  "name": "colaw-corporate",
+  "displayName": "코로 · 법인등기",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 법인등기 묶음(0.7.0 베타): 설립(colaw-corp-establish), 임원 관리(colaw-corp-officer), 변경등기(colaw-corp-change), 법인 대조표(colaw-corp-compare), 주총·이사회 준비(colaw-corp-meeting) 및 설립 개인정보 가드 훅. 대조표·결의 준비·9주차 변경등기 경로는 로컬 합성·오프라인 검증 전용(실서비스 미검증).",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "법인등기",
+    "법인설립",
+    "임원중임",
+    "변경등기",
+    "법인대조표",
+    "주총이사회",
+    "colaw-corp-establish",
+    "colaw-corp-officer",
+    "colaw-corp-change",
+    "colaw-corp-compare",
+    "colaw-corp-meeting",
+    "0.7.0",
+    "beta"
+  ]
+}

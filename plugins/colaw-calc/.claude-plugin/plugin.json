@@ -1,0 +1,23 @@
+{
+  "name": "colaw-calc",
+  "displayName": "코로 · 비용계산",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 비용계산 묶음(0.7.0 베타): 신규 비용계산(colaw-calc: 255종 카탈로그·각종계산·사전 검증·G1002 내장 브라우저 계산 전용)과 저장 견적 조회·검산·비교(colaw-expense). Windows 내장 브라우저 모드는 G1002 발기설립 계산 전용이며 그 외 업무는 CLI 모드다.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "비용계산",
+    "빠른비용계산",
+    "저장견적비교",
+    "각종계산",
+    "G1002",
+    "colaw-calc",
+    "colaw-expense",
+    "0.7.0",
+    "beta"
+  ]
+}

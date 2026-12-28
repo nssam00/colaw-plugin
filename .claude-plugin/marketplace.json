@@ -4,15 +4,64 @@
     "name": "nssam"
   },
   "metadata": {
-    "description": "주식회사 앤쌤 colaw(코로) 플러그인 배포 마켓.",
-    "version": "0.2.1"
+    "description": "주식회사 앤쌤 코로(colaw.co.kr) 업무별 7종 플러그인 배포 마켓(0.7.0 베타). 기존 colaw 0.2.1 호환 항목 별도 포함. 개인회생 제외.",
+    "version": "0.7.0"
   },
   "plugins": [
     {
+      "name": "colaw-core",
+      "source": "./plugins/colaw-core",
+      "description": "코로(colaw.co.kr) 기본설정 묶음(0.7.0 베타): 환경 점검(colaw-setup), 명시적 요청 시 1회 로그인(colaw-login), 세션 상태 읽기 전용 확인(colaw-session). Windows 내장 브라우저 UIA 로그인과 기존 ego-browser CLI·OS 자격증명 저장소를 지원한다. 자동 로그인·저장·전송·삭제 없음.",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-office",
+      "source": "./plugins/colaw-office",
+      "description": "코로(colaw.co.kr) 사무관리 묶음(0.7.0 베타): 사건 조회(colaw-case-search), 사건 등록 준비(colaw-case-register), 고객 조회(colaw-client-search), 회계 조회(colaw-accounting), 허용 목록 읽기 호출(colaw-call). colaw-case-register의 popupCaseInfo DOM 셀렉터는 실서비스 미검증 후보값이며 저장 직전 중단이 기본값이다.",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-calc",
+      "source": "./plugins/colaw-calc",
+      "description": "코로(colaw.co.kr) 비용계산 묶음(0.7.0 베타): 신규 비용계산(colaw-calc: 255종 카탈로그·각종계산·사전 검증·G1002 내장 브라우저 계산 전용)과 저장 견적 조회·검산·비교(colaw-expense). Windows 내장 브라우저 모드는 G1002 발기설립 계산 전용이며 그 외 업무는 CLI 모드다.",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-registry",
+      "source": "./plugins/colaw-registry",
+      "description": "코로(colaw.co.kr) 등기부 묶음(0.7.0 베타): 업무별 5종(기존 기발급·AI 분석 검색 및 원문 병렬 확인 colaw-registry-search, 신규 열람·발급 준비만 colaw-registry-issue, 로컬 PDF·텍스트/기존 분석 colaw-registry-analyze, 두 시점 변경 대조 colaw-registry-compare, 기준본 대비 요청 시 1회 변동 확인 colaw-registry-watch) + 포괄 호환 진입점(colaw-registry). 신규 유료 발급·상시 감시·서버 감시 등록·외부 알림·미요청 자동 저장 차단.",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-corporate",
+      "source": "./plugins/colaw-corporate",
+      "description": "코로(colaw.co.kr) 법인등기 묶음(0.7.0 베타): 설립(colaw-corp-establish), 임원 관리(colaw-corp-officer), 변경등기(colaw-corp-change), 법인 대조표(colaw-corp-compare), 주총·이사회 준비(colaw-corp-meeting) 및 설립 개인정보 가드 훅. 대조표·결의 준비·9주차 변경등기 경로는 로컬 합성·오프라인 검증 전용(실서비스 미검증).",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-realestate",
+      "source": "./plugins/colaw-realestate",
+      "description": "코로(colaw.co.kr) 부동산등기 묶음(0.7.0 베타, 실서비스 미검증·로컬 합성/오프라인 검증 전용): 근저당 말소(colaw-mortgage-cancel, F2007), 근저당 설정(colaw-mortgage-setup, F2001), 소유권이전(매매)(colaw-ownership-transfer, F1015/F1003) [AI초안] 사전 검증 및 공과금 연계. 실서비스 접속·저장은 코드 레벨에서 전면 차단(LIVE_COLAW_ACCESS_ENABLED=false, LIVE_COLAW_SAVE_ENABLED=false).",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
+      "name": "colaw-lawcham",
+      "source": "./plugins/colaw-lawcham",
+      "description": "코로(colaw.co.kr) 로챔(LawCham) 연계 묶음(0.7.0 베타, 실서비스 미검증·오프라인/합성 표본 검증 전용): corp.officer.colaw_exchange@v1 비식별 검토 패키지를 수동 검증하고 사람 검토 승인 후 사건별 토큰 로컬 전용 병합 및 초안 대조(colaw-lawcham-import). 실서비스 자동 연결·자동 반영·외부 전송·원문 로그·SEO 활용 전면 차단.",
+      "version": "0.7.0",
+      "category": "productivity"
+    },
+    {
       "name": "colaw",
       "source": "./plugins/colaw",
-      "description": "colaw.co.kr 조회 전용 스킬 묶음(ego-browser 세션, OS 자격증명 로그인, 저장·전송·삭제 없음).",
-      "version": "0.2.1",
+      "description": "[호환 항목 · 기존 colaw 0.2.1 사용자용] 기존 8개 스킬명(colaw-setup, colaw-login, colaw-session, colaw-case, colaw-client, colaw-expense, colaw-accounting, colaw-call)을 그대로 유지하는 업데이트 호환 패키지(0.7.0 베타). 신규 설치는 업무별 7종(colaw-core, colaw-office, colaw-calc 등) 사용을 권장한다.",
+      "version": "0.7.0",
       "category": "productivity"
     }
   ]

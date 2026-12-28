@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# colaw-establish — colaw.co.kr 주식회사 설립등기 1~6단계 수기 자동입력 CLI.
+# 사용: colaw-establish <명령> [옵션]
+#   colaw-establish ingest (--input <파일|폴더> | --text <문자열>) [--pii-session <id>] [--rules-only] [--md]
+#   colaw-establish dropzone [--pii-session <id>] [--no-open] [--timeout 300] [--rules-only] [--md]
+#   colaw-establish validate --input <json> [--pii-session <id>] [--no-draft-prefix] [--md]
+#   colaw-establish preflight --input <json> [--output <prepared.json>] [--pii-session <id>] [--no-draft-prefix] [--md]
+#   colaw-establish review --input <json> [--office-id ID] [--corp-id ID] [--ledger <json>] [--snapshot <json>] [--synthetic-url http://127.0.0.1:PORT] [--output <report.json>] [--allow-placeholder-pii] [--pii-session <id>] [--md]
+#   colaw-establish session [--takeover] [--md]
+#   colaw-establish create --input <json> [--preflight] [--pii-session <id>] [--from foundation] [--to tax] [--seq N --year YYYY] [--no-draft-prefix] [--keep-open] [--takeover] [--md]
+#   colaw-establish list-docs --seq <casebasicsseq> [--year YYYY] [--takeover] [--md]
+# 종료코드: 0 정상, 1 오류, 2 인자/입력오류, 3 세션 끊김, 4 가드 거부, 5 사용자 점유, 7 ego-browser 없음, 8 pii-gateway 없음
+set -u
+export PATH="$HOME/.local/share/ego/active_version_dir:$HOME/.local/bin:$PATH"
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CMD="${1:-}"; [[ $# -gt 0 ]] && shift
+case "$CMD" in
+  ""|-h|--help|help) sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+
+topath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
+abspath() {
+  local p="$1"
+  if [[ "$p" == [A-Za-z]:/* || "$p" == [A-Za-z]:\\* ]]; then topath "$p"; return 0; fi
+  if [[ "$p" == /* ]]; then topath "$p"; return 0; fi
+  local dir base
+  dir="$(dirname "$p")"; base="$(basename "$p")"
+  if [[ -d "$dir" ]]; then topath "$(cd "$dir" && pwd)/$base"; else topath "$PWD/$p"; fi
+}
+js_str() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
+ARGS=()
+NEXT_IS_PATH=0
+for a in "$@"; do
+  if [[ $NEXT_IS_PATH -eq 1 ]]; then
+    ARGS+=("$(abspath "$a")")
+    NEXT_IS_PATH=0
+  elif [[ "$a" == "--input" || "$a" == "--output" || "$a" == "--pii-vault" || "$a" == "--pii-key-file" || "$a" == "--ledger" || "$a" == "--snapshot" ]]; then
+    ARGS+=("$a")
+    NEXT_IS_PATH=1
+  elif [[ "$a" == --input=* ]]; then
+    ARGS+=("--input" "$(abspath "${a#--input=}")")
+  elif [[ "$a" == --output=* ]]; then
+    ARGS+=("--output" "$(abspath "${a#--output=}")")
+  elif [[ "$a" == --pii-vault=* ]]; then
+    ARGS+=("--pii-vault" "$(abspath "${a#--pii-vault=}")")
+  elif [[ "$a" == --pii-key-file=* ]]; then
+    ARGS+=("--pii-key-file" "$(abspath "${a#--pii-key-file=}")")
+  elif [[ "$a" == --ledger=* ]]; then
+    ARGS+=("--ledger" "$(abspath "${a#--ledger=}")")
+  elif [[ "$a" == --snapshot=* ]]; then
+    ARGS+=("--snapshot" "$(abspath "${a#--snapshot=}")")
+  else
+    ARGS+=("$a")
+  fi
+done
+
+TMP="$(mktemp "${TMPDIR:-/tmp}/colaw-establish-args.XXXXXX")" || exit 1
+OUT_FILE="$(mktemp "${TMPDIR:-/tmp}/colaw-establish-out.XXXXXX")" || exit 1
+ERR_FILE="$(mktemp "${TMPDIR:-/tmp}/colaw-establish-err.XXXXXX")" || exit 1
+URL_FILE="$(mktemp "${TMPDIR:-/tmp}/colaw-establish-url.XXXXXX")" || exit 1
+WATCH_PID=""
+trap '[[ -n "${WATCH_PID:-}" ]] && kill "$WATCH_PID" 2>/dev/null || true; rm -f "$TMP" "$OUT_FILE" "$ERR_FILE" "$URL_FILE"' EXIT
+ERR=""
+if [[ "$CMD" == "dropzone" ]]; then
+  ARGS+=("--dropzone-out" "$(topath "$OUT_FILE")" "--dropzone-url-file" "$(topath "$URL_FILE")")
+fi
+printf '%s\0' "$CMD" "${ARGS[@]}" > "$TMP"
+MAIN="$(js_str "$(topath "$ROOT/lib/main.mjs")")"
+ARGF="$(js_str "$(topath "$TMP")")"
+
+ERR=""
+if [[ "$CMD" == "dropzone" ]]; then
+  ( while [[ ! -s "$URL_FILE" ]]; do sleep 0.05; done; cat "$URL_FILE" >&2 ) &
+  WATCH_PID=$!
+  if command -v node >/dev/null; then
+    node --input-type=module -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); try { await m.main(\"$ARGF\"); } catch { process.exit(1); }" >/dev/null
+    RC=$?
+  elif command -v ego-browser >/dev/null; then
+    ego-browser nodejs -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); await m.main(\"$ARGF\");" >/dev/null
+    RC=$?
+  else
+    kill "$WATCH_PID" 2>/dev/null || true
+    WATCH_PID=""
+    echo '{"error":"COLAW_NO_EGO","message":"node 와 ego-browser 명령이 모두 없다. Node.js 또는 ego lite 설치 후 다시 실행한다."}'
+    exit 7
+  fi
+  if [[ $RC -eq 0 ]]; then
+    wait "$WATCH_PID" 2>/dev/null || true
+  else
+    kill "$WATCH_PID" 2>/dev/null || true
+  fi
+  WATCH_PID=""
+  OUT="$(cat "$OUT_FILE" 2>/dev/null || true)"
+elif [[ "$CMD" == "validate" || "$CMD" == "preflight" || "$CMD" == "ingest" || "$CMD" == "review" ]]; then
+  if command -v node >/dev/null; then
+    OUT="$(node --input-type=module -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); try { await m.main(\"$ARGF\"); } catch { process.exit(1); }" 2>"$ERR_FILE")"
+    RC=$?
+  elif command -v ego-browser >/dev/null; then
+    OUT="$(ego-browser nodejs -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); await m.main(\"$ARGF\");" 2>"$ERR_FILE")"
+    RC=$?
+  else
+    echo '{"error":"COLAW_NO_EGO","message":"node 와 ego-browser 명령이 모두 없다. Node.js 또는 ego lite 설치 후 다시 실행한다."}'
+    exit 7
+  fi
+  ERR="$(cat "$ERR_FILE" 2>/dev/null || true)"
+else
+  if ! command -v ego-browser >/dev/null; then
+    echo '{"error":"COLAW_NO_EGO","message":"ego-browser 명령이 없다. ego lite 설치 후 다시 실행한다."}'
+    exit 7
+  fi
+  OUT="$(ego-browser nodejs -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); await m.main(\"$ARGF\");" 2>&1)"
+  RC=$?
+fi
+
+if [[ -n "$OUT" ]]; then
+  printf '%s\n' "$OUT" | sed '/^    at /d; /^ego.s nodejs process exited/d; /^Error: COLAW_[A-Z_]*$/d'
+fi
+if [[ -n "${ERR:-}" ]]; then
+  printf '%s\n' "$ERR" | sed '/^    at /d; /^ego.s nodejs process exited/d; /^Error: COLAW_[A-Z_]*$/d' >&2
+fi
+COMBINED="${OUT}"$'\n'"${ERR:-}"
+if [[ $RC -ne 0 ]]; then
+  case "$COMBINED" in
+    *COLAW_BAD_ARG*|*COLAW_BAD_INPUT*) exit 2 ;;
+    *'"COLAW_SESSION_LOST"'*) exit 3 ;;
+    *'"COLAW_DENIED"'*) exit 4 ;;
+    *'"COLAW_WITH_USER"'*) exit 5 ;;
+    *'"COLAW_NO_EGO"'*) exit 7 ;;
+    *'"COLAW_NO_PII_GATEWAY"'*) exit 8 ;;
+  esac
+  exit 1
+fi

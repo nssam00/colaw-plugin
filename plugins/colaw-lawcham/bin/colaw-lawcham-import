@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# colaw-lawcham-import — 로챔(LawCham) 비식별 검토 결과 선택 가져오기 · 로컬 전용 병합 · 초안 대조 CLI.
+# 교환 규격(corp.officer.colaw_exchange@v1)과 기존 안전 경계를 재사용한다.
+# 사용: colaw-lawcham-import <명령> [옵션]
+#   colaw-lawcham-import validate --exchange <json> [--local-case <json> | --vault <json>] [--expected-case-ref CASE-...] [--office-id ID] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-lawcham-import review --exchange <json> [--local-case <json> | --vault <json>] [--review-approval <json>] [--select-docs a,b] [--select-officers OFF-01,OFF-02] [--select-issues term,governance] [--output <json>] [--md]
+#   colaw-lawcham-import merge --exchange <json> (--local-case <json> | --vault <json>) --review-approval <json> [--select-docs a,b] [--local-merge-output <json> --allow-local-merge-write] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-lawcham-import reconcile --exchange <json> --local-case <json> [--review-approval <json>] [--select-docs a,b] [--select-officers OFF-01,OFF-02] [--local-merge-output <json> --allow-local-merge-write] [--as-of YYYY-MM-DD] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-lawcham-import standalone --local-case <json> [--as-of YYYY-MM-DD] [--output <json>] [--md]
+#   colaw-lawcham-import ledger --office-id <ID> [--ledger <json>] [--md]
+# 주의: 실서비스 미검증 · 오프라인/합성 표본 검증 전용. 실서비스 자동 연결·자동 반영·외부 전송·원문 로그·SEO 활용 전면 차단.
+# 종료코드: 0 정상, 1 오류, 2 인자/입력/검증 오류, 4 보안 가드·격리·차단 거부, 7 node 없음
+set -u
+
+CMD="${1:-}"
+case "$CMD" in
+  ""|-h|--help|help)
+    sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 0
+    ;;
+esac
+
+for arg in "$@"; do
+  case "$arg" in
+    --lawcham-url|--lawcham-url=*|--lawcham-api|--lawcham-api=*)
+      echo '{"error":"COLAW_DENIED","message":"로챔(LawCham) 실서비스 URL/API 자동 연결은 금지된다."}'
+      exit 4
+      ;;
+  esac
+done
+
+BIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec bash "$BIN_DIR/../modules/colaw-peritia-import/bin/colaw-peritia-import" "$@"

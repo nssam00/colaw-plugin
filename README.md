@@ -1,43 +1,80 @@
-# 코로 조회 플러그인 · COLAW
+# colaw-plugin (0.7.0 베타)
 
-Claude Code에서 코로에 등록된 사건과 고객을 찾고, 저장된 비용내역서와 회계 발행 목록을 조회합니다. 공개판 **0.2.1**은 ego lite를 통해 8개 스킬을 제공합니다.
+주식회사 앤쌤의 코로(`colaw.co.kr`) 업무별 **7종** Claude Code · Codex 플러그인 **배포 마켓**입니다.
 
-**[사용 설명서 PDF 보기 · 10쪽](docs/COLAW-Skills-0.2.1.pdf)**  ·  [설치와 초기 설정](#설치와-초기-설정)  ·  [시연 영상](#시연-영상)  ·  [스킬별 명령어](plugins/colaw/README.md)
+- 마켓 ID: `colaw-plugin`
+- 버전: **`0.7.0` 베타** (개인회생 관련 기능 제외)
+- 기존 `colaw` `0.2.1` 사용자의 업데이트 경로 보존을 위해 **기존 호환 항목 `colaw`(`0.7.0`)**를 별도로 제공합니다.
+- 이 저장소는 빌드 스크립트(`scripts/plugin/sync-colaw-plugin.sh`)로 생성한 릴리스 산출물만 담습니다. 개발 원본은 별도 저장소에서 관리합니다.
 
-## 처음 써 보기
+[설치 및 업데이트](INSTALL.md) · [시연 영상](#시연-영상) · [이전 버전 0.2.1 조회 설명서 PDF](docs/COLAW-Skills-0.2.1.pdf)
 
-PDF 2쪽에서 업무명을 누르면 해당 설명으로 이동합니다. 아래 예시의 고객명과 조회 기간은 필요한 조건으로 바꿔 주세요.
+## 처음 시작하기
 
-| 업무 | Claude Code에 이렇게 요청해 보세요 | 설명서 |
-|---|---|---|
-| 설정과 로그인 | 코로 설정을 점검하고 지금 어느 사무소로 로그인돼 있는지 알려줘. | 3–4쪽 |
-| 사건과 고객 | 한빛가상테크의 진행 중인 사건을 찾아줘. 같은 이름의 고객이 여러 명이면 먼저 목록을 보여줘. | 5–6쪽 |
-| 비용내역서 | 방금 고른 두 견적에서 공과금과 보수액이 얼마나 다른지 비교해 줘. | 7쪽 |
-| 회계 | 지난달에 발행한 세금계산서 목록을 보여줘. | 8쪽 |
-| 고급 조회와 문제 해결 | 조회 경로를 직접 지정하거나 오류 코드에 맞는 조치를 확인할 때 참고하세요. | 9–10쪽 |
+- **Windows 내장 브라우저**를 지원하는 업무는 Claude Desktop의 Code 탭이나 ChatGPT Desktop의 Codex 모드에서 시작하세요. “코로 설정 점검해 줘”라고 요청하면 기존 세션을 먼저 확인합니다. ego lite 설치와 비밀번호 등록은 건너뛸 수 있습니다.
+- **터미널에서 코로에 접속**하거나 회계 발행 목록·허용 API를 조회할 때는 ego-browser(ego lite)가 필요합니다. 설치는 동의한 경우에만 진행합니다.
+- **오프라인 검토**는 브라우저 없이 진행할 수 있습니다. 필요한 실행 도구는 업무별 안내를 확인하세요.
 
-## 설치와 초기 설정
+## 업무별 7종 패키지 구성
+
+| 표시명 | 패키지 ID | 포함 스킬 (`colaw-` 접두사) | 검증 상태 |
+|---|---|---|---|
+| **코로 · 기본설정** | `colaw-core` | `colaw-setup`, `colaw-login`, `colaw-session` | ego-browser CLI·오프라인 점검 검증 / Windows 내장 브라우저 UIA는 실환경 확인 필요 |
+| **코로 · 사무관리** | `colaw-office` | `colaw-case-search`, `colaw-case-register`, `colaw-client-search`, `colaw-accounting`, `colaw-call` | 조회는 기존 CLI 기준 / **`colaw-case-register` DOM 셀렉터 실서비스 미검증** |
+| **코로 · 비용계산** | `colaw-calc` | `colaw-calc`, `colaw-expense` | 오프라인 카탈로그·검산 검증 / Windows 내장 브라우저에서는 새 계산은 **`G1002`만 지원**하며 저장 견적 비교도 가능 |
+| **코로 · 등기부** | `colaw-registry` | `colaw-registry-search`(검색), `colaw-registry-issue`(발급 준비만), `colaw-registry-analyze`(분석), `colaw-registry-compare`(비교), `colaw-registry-watch`(요청 시 1회 변동 확인), `colaw-registry`(호환 진입점) | 로컬 분석·비교·1회 변동 확인·발급 준비 계획·유료 게이트 오프라인 검증 / 신규 유료 발급·상시 감시·서버 감시 등록·외부 알림 차단 |
+| **코로 · 법인등기** | `colaw-corporate` | `colaw-corp-establish`, `colaw-corp-officer`, `colaw-corp-change`, `colaw-corp-compare`, `colaw-corp-meeting` | 설립 개인정보 가드 훅 포함 / **대조표·결의 준비·변경등기 확장 기능는 실서비스 미검증(합성 전용)** |
+| **코로 · 부동산등기** | `colaw-realestate` | `colaw-mortgage-cancel`, `colaw-mortgage-setup`, `colaw-ownership-transfer` | **실서비스 미검증 · 로컬 합성/오프라인 검증 전용** |
+| **코로 · 로챔** | `colaw-lawcham` | `colaw-lawcham-import` | **실서비스 미검증 · 오프라인/합성 표본 검증 전용** |
+
+### 호환 항목 (기존 `colaw` 0.2.1 사용자용)
+
+| 표시명 | 패키지 ID | 포함 스킬 | 비고 |
+|---|---|---|---|
+| 코로 · 기존 호환(구 `colaw`) | `colaw` | `colaw-setup`, `colaw-login`, `colaw-session`, `colaw-case`, `colaw-client`, `colaw-expense`, `colaw-accounting`, `colaw-call` | `0.2.1` → `0.7.0` 업데이트 호환 보존용. 신규 설치는 위 7종 사용 권장 |
+
+## 빠른 설치
+
+### Claude Code
 
 ```bash
 claude plugin marketplace add nssam00/colaw-plugin
-claude plugin install colaw@colaw-plugin
-claude plugin details colaw@colaw-plugin
+claude plugin install colaw-core@colaw-plugin
+claude plugin install colaw-office@colaw-plugin
+claude plugin install colaw-calc@colaw-plugin
+claude plugin install colaw-registry@colaw-plugin
+claude plugin install colaw-corporate@colaw-plugin
+claude plugin install colaw-realestate@colaw-plugin
+claude plugin install colaw-lawcham@colaw-plugin
 ```
 
-[처음 설정 안내](plugins/colaw/README.md)를 따라 ego lite를 설치하고 비밀번호를 운영체제 자격증명 저장소에 등록하세요. Claude Code에 “코로 설정 점검해 줘”라고 요청하면 준비 상태를 확인할 수 있습니다. 비밀번호나 인증번호를 대화창에 입력하지 마세요.
-
-기존 설치를 갱신하려면 다음 두 명령을 실행하세요.
+기존 `colaw` `0.2.1` 갱신:
 
 ```bash
 claude plugin marketplace update colaw-plugin
 claude plugin update colaw@colaw-plugin
 ```
 
-조회 전용으로 사용합니다. 저장·삭제·국세청 전송·문자·팩스·메일 발송·결제는 지원하지 않습니다.
+### Codex
+
+```bash
+codex plugin marketplace add nssam00/colaw-plugin
+codex plugin add colaw-core@colaw-plugin
+```
+
+필요한 업무 패키지(`colaw-office`, `colaw-calc`, `colaw-registry`, `colaw-corporate`, `colaw-realestate`, `colaw-lawcham`)를 동일한 형식으로 추가합니다. 상세 절차·기존→신규 매핑·공개 제약은 [INSTALL.md](INSTALL.md)를 참고하세요.
+
+## 하지 않는 것 (안전 경계)
+
+- **자동 로그인 금지**: 로그인은 사용자가 명시적으로 요청할 때만 1회 시도하며, 추가 인증·캡차·OTP는 사람에게 넘깁니다.
+- **무단 저장·전송·제출·결제 금지**: 조회 스킬은 읽기 전용입니다. 초안 스킬은 `[AI초안]` 접두사를 강제하고 기본 동작이 저장 직전 중단입니다.
+- **부동산등기·로챔(LawCham) 실서비스 차단**: `colaw-realestate`와 `colaw-lawcham`은 실서비스 접속·저장·외부 전송·원문 로그·SEO 활용이 코드 레벨에서 전면 차단되어 있습니다.
+- **등기부 안전 경계**: `colaw-registry`는 검색·발급 준비만·분석·비교·요청 시 1회 변동 확인을 제공하며, 신규 유료 열람·발급, 상시 감시, 서버 감시 등록, 외부 알림, 미요청 자동 저장은 차단됩니다.
+- **개인회생 제외**: 개인회생 관련 플러그인과 스킬은 이 마켓에 포함되지 않습니다.
 
 ## 시연 영상
 
-> Windows의 ChatGPT 내장 브라우저에서 개발판을 실행한 녹화입니다. 가상 고객과 합성 견적을 사용했습니다. 공개판 0.2.1은 Claude Code와 ego lite에서 사용하며 화면 구성은 아래와 다릅니다.
+> Windows의 ChatGPT 내장 브라우저에서 합성 자료로 녹화한 개발판 시연입니다. 설치 환경에 따라 화면 구성이 다를 수 있습니다.
 
 ### 고객을 찾고 사건 상세 확인하기
 
@@ -56,7 +93,3 @@ claude plugin update colaw@colaw-plugin
 [견적 비교 영상 열기 · MP4 · 11초](docs/expense.mp4) · [화면 크게 보기](https://raw.githubusercontent.com/nssam00/colaw-plugin/main/docs/expense.webp)
 
 두 영상은 전체 화면을 1920×1080으로 담아 3배속으로 편집했습니다. 미리보기가 재생되지 않으면 영상 링크에서 파일을 내려받으세요.
-
----
-
-주식회사 앤쌤이 관리하는 배포 저장소입니다. 개발 원본에서 검증한 파일을 동기화합니다.

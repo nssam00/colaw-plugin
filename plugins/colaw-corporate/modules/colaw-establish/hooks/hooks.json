@@ -1,0 +1,28 @@
+{
+  "description": "Zero-Config PII guard: block raw RRN/financial PII in prompts and prevent direct Read of sensitive client documents or vault files.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pii-guard.sh\" user-prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pii-guard.sh\" pre-read",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

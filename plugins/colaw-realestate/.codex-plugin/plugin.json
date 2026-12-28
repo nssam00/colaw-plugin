@@ -1,0 +1,40 @@
+{
+  "name": "colaw-realestate",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 부동산등기 묶음(0.7.0 베타, 실서비스 미검증·로컬 합성/오프라인 검증 전용): 근저당 말소(colaw-mortgage-cancel, F2007), 근저당 설정(colaw-mortgage-setup, F2001), 소유권이전(매매)(colaw-ownership-transfer, F1015/F1003) [AI초안] 사전 검증 및 공과금 연계. 실서비스 접속·저장은 코드 레벨에서 전면 차단(LIVE_COLAW_ACCESS_ENABLED=false, LIVE_COLAW_SAVE_ENABLED=false).",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "부동산등기",
+    "근저당말소",
+    "근저당설정",
+    "소유권이전",
+    "매매",
+    "F2007",
+    "F2001",
+    "F1015",
+    "F1003",
+    "합성전용",
+    "0.7.0",
+    "beta"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "코로 · 부동산등기",
+    "shortDescription": "근저당 말소·설정·매매 이전 초안 — 합성 전용(0.7.0 베타)",
+    "longDescription": "코로(colaw.co.kr) 부동산등기 패키지(0.7.0 베타)입니다. 근저당권 말소(F2007), 근저당권 설정(F2001), 소유권이전(매매)(F1015/F1003) [AI초안] 사전 검증 및 colaw-calc 공과금 연계 페이로드 생성을 제공합니다. 실서비스 미검증 · 로컬 합성/오프라인 검증 전용이며 실서비스 접속·임시저장·인터넷등기소 eForm 연동·제출·결제·유료발급·발송은 코드 레벨에서 전면 차단되어 있습니다.",
+    "developerName": "nssam",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "부동산 등기부 분석 결과로 근저당 말소·설정 또는 소유권이전(매매) [AI초안]과 공과금 연계표를 검토해줘"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "colaw-office",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 사무관리 묶음(0.7.0 베타): 사건 조회(colaw-case-search), 사건 등록 준비(colaw-case-register), 고객 조회(colaw-client-search), 회계 조회(colaw-accounting), 허용 목록 읽기 호출(colaw-call). colaw-case-register의 popupCaseInfo DOM 셀렉터는 실서비스 미검증 후보값이며 저장 직전 중단이 기본값이다.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "사무관리",
+    "사건조회",
+    "사건등록",
+    "고객조회",
+    "회계",
+    "colaw-case-search",
+    "colaw-case-register",
+    "colaw-client-search",
+    "colaw-accounting",
+    "colaw-call",
+    "0.7.0",
+    "beta"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "코로 · 사무관리",
+    "shortDescription": "사건·고객 조회/등록 준비, 회계, 허용 API 호출(0.7.0 베타)",
+    "longDescription": "코로(colaw.co.kr) 사무관리 패키지(0.7.0 베타)입니다. 사건 조회(colaw-case-search), 사건 등록 준비(colaw-case-register), 고객 조회(colaw-client-search), 사건회계 조회(colaw-accounting), 허용 목록 읽기 호출(colaw-call)을 묶었습니다. 조회 스킬은 읽기 전용이며, 사건 등록 준비는 중복·타법인·사무소 혼입을 차단하고 저장 직전 중단합니다. 주의: colaw-case-register의 popupCaseInfo 셀렉터는 실서비스 미검증 후보값입니다.",
+    "developerName": "nssam",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "같은 고객의 사건 목록과 상세를 옆 패널에 보여줘",
+      "상담 메모를 바탕으로 사건 등록 준비 내역을 사전 검증해줘"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "colaw-core",
+  "displayName": "코로 · 기본설정",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 기본설정 묶음(0.7.0 베타): 환경 점검(colaw-setup), 명시적 요청 시 1회 로그인(colaw-login), 세션 상태 읽기 전용 확인(colaw-session). Windows 내장 브라우저 UIA 로그인과 기존 ego-browser CLI·OS 자격증명 저장소를 지원한다. 자동 로그인·저장·전송·삭제 없음.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "기본설정",
+    "colaw-setup",
+    "colaw-login",
+    "colaw-session",
+    "인증",
+    "세션",
+    "0.7.0",
+    "beta"
+  ]
+}

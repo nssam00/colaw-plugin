@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# colaw-peritia-import — 페리티아(RAG-15274) 비식별 검토 결과 선택 가져오기 · 로컬 전용 병합 · 초안 대조 CLI.
+# 사용: colaw-peritia-import <명령> [옵션]
+#   colaw-peritia-import validate --exchange <json> [--local-case <json> | --vault <json>] [--expected-case-ref CASE-...] [--office-id ID] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-peritia-import review --exchange <json> [--local-case <json> | --vault <json>] [--review-approval <json>] [--select-docs a,b] [--select-officers OFF-01,OFF-02] [--select-issues term,governance] [--output <json>] [--md]
+#   colaw-peritia-import merge --exchange <json> (--local-case <json> | --vault <json>) --review-approval <json> [--select-docs a,b] [--local-merge-output <json> --allow-local-merge-write] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-peritia-import reconcile --exchange <json> --local-case <json> [--review-approval <json>] [--select-docs a,b] [--select-officers OFF-01,OFF-02] [--local-merge-output <json> --allow-local-merge-write] [--as-of YYYY-MM-DD] [--ledger <json>] [--stateless] [--output <json>] [--md]
+#   colaw-peritia-import standalone --local-case <json> [--as-of YYYY-MM-DD] [--output <json>] [--md]
+#   colaw-peritia-import ledger --office-id <ID> [--ledger <json>] [--md]
+# 종료코드: 0 정상, 1 오류, 2 인자/입력/검증 오류, 4 보안 가드·격리·차단 거부, 7 node 없음
+set -u
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CMD="${1:-}"; [[ $# -gt 0 ]] && shift
+case "$CMD" in
+  ""|-h|--help|help) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+
+topath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
+abspath() {
+  local p="$1"
+  if [[ "$p" == [A-Za-z]:/* || "$p" == [A-Za-z]:\\* ]]; then topath "$p"; return 0; fi
+  if [[ "$p" == /* ]]; then topath "$p"; return 0; fi
+  if [[ "$p" == *://* ]]; then printf '%s' "$p"; return 0; fi
+  local dir base
+  dir="$(dirname "$p")"; base="$(basename "$p")"
+  if [[ -d "$dir" ]]; then topath "$(cd "$dir" && pwd)/$base"; else topath "$PWD/$p"; fi
+}
+js_str() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
+ARGS=()
+NEXT_IS_PATH=0
+for a in "$@"; do
+  if [[ $NEXT_IS_PATH -eq 1 ]]; then
+    ARGS+=("$(abspath "$a")")
+    NEXT_IS_PATH=0
+  elif [[ "$a" == "--exchange" || "$a" == "--local-case" || "$a" == "--vault" || "$a" == "--review-approval" || "$a" == "--output" || "$a" == "--local-merge-output" || "$a" == "--ledger" ]]; then
+    ARGS+=("$a")
+    NEXT_IS_PATH=1
+  elif [[ "$a" == --exchange=* || "$a" == --local-case=* || "$a" == --vault=* || "$a" == --review-approval=* || "$a" == --output=* || "$a" == --local-merge-output=* || "$a" == --ledger=* ]]; then
+    opt="${a%%=*}"
+    val="${a#*=}"
+    ARGS+=("$opt" "$(abspath "$val")")
+  else
+    ARGS+=("$a")
+  fi
+done
+
+if ! command -v node >/dev/null 2>&1; then
+  echo '{"error":"COLAW_NO_EGO","message":"node 명령이 없다."}'
+  exit 7
+fi
+
+TMP="$(mktemp "${TMPDIR:-/tmp}/colaw-peritia-import-args.XXXXXX")" || exit 1
+trap 'rm -f "$TMP"' EXIT
+printf '%s\0' "$CMD" ${ARGS[@]+"${ARGS[@]}"} > "$TMP"
+MAIN="$(js_str "$(topath "$ROOT/lib/main.mjs")")"
+ARGF="$(js_str "$(topath "$TMP")")"
+
+OUT="$(node --input-type=module -e "const u = await import('node:url'); const m = await import(u.pathToFileURL(\"$MAIN\").href); try { await m.main(\"$ARGF\"); } catch (e) { const msg = String(e?.message || ''); if (msg === 'COLAW_DENIED') process.exit(4); if (msg === 'COLAW_BAD_ARG' || msg === 'COLAW_BAD_INPUT') process.exit(2); process.exit(1); }" 2>&1)"
+RC=$?
+
+printf '%s\n' "$OUT" | sed '/^    at /d; /^Error: COLAW_[A-Z_]*$/d'
+exit $RC

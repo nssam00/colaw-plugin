@@ -1,0 +1,37 @@
+{
+  "name": "colaw-core",
+  "version": "0.7.0",
+  "description": "코로(colaw.co.kr) 기본설정 묶음(0.7.0 베타): 환경 점검(colaw-setup), 명시적 요청 시 1회 로그인(colaw-login), 세션 상태 읽기 전용 확인(colaw-session). Windows 내장 브라우저 UIA 로그인과 기존 ego-browser CLI·OS 자격증명 저장소를 지원한다. 자동 로그인·저장·전송·삭제 없음.",
+  "author": {
+    "name": "nssam"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "colaw",
+    "코로",
+    "기본설정",
+    "colaw-setup",
+    "colaw-login",
+    "colaw-session",
+    "인증",
+    "세션",
+    "0.7.0",
+    "beta"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "코로 · 기본설정",
+    "shortDescription": "코로 공통 환경 점검·세션 확인·로그인(0.7.0 베타)",
+    "longDescription": "코로(colaw.co.kr) 기본설정 패키지(0.7.0 베타)입니다. 환경 점검(colaw-setup), 세션 상태 확인(colaw-session: 인증·미인증·만료·중복·OTP 구분), 명시적 사용자 요청 시 1회 로그인(colaw-login)을 제공합니다. Windows Claude Desktop Code·ChatGPT Desktop Codex 내장 브라우저 PowerShell 5.1 UIA 스크립트와 기존 ego-browser CLI 및 OS 자격증명 저장소(colaw-credential.ps1 포함)를 함께 포함합니다. 자동 로그인·저장·전송·삭제는 수행하지 않습니다.",
+    "developerName": "nssam",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "코로 설정 점검해줘",
+      "코로 로그인 상태 확인해줘"
+    ]
+  }
+}

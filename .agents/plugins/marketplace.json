@@ -1,0 +1,104 @@
+{
+  "name": "colaw-plugin",
+  "interface": {
+    "displayName": "코로(colaw) 업무별 플러그인 (0.7.0 베타)"
+  },
+  "plugins": [
+    {
+      "name": "colaw-core",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-core"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-office",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-office"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-calc",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-calc"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-registry",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-registry"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-corporate",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-corporate"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-realestate",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-realestate"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw-lawcham",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw-lawcham"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colaw",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colaw"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
